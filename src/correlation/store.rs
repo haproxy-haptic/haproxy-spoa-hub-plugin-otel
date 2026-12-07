@@ -123,11 +123,11 @@ impl CorrelationStore {
             .iter()
             .min_by_key(|e| e.value().opened_at)
             .map(|e| *e.key());
-        if let Some(handle) = oldest {
-            if let Some((_, span)) = self.map.remove(&handle) {
-                Self::end_with_error(&span, "evicted");
-                self.health.eviction_inc(EvictionReason::Capacity);
-            }
+        if let Some(handle) = oldest
+            && let Some((_, span)) = self.map.remove(&handle)
+        {
+            Self::end_with_error(&span, "evicted");
+            self.health.eviction_inc(EvictionReason::Capacity);
         }
     }
 

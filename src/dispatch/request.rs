@@ -77,13 +77,13 @@ pub fn handle(state: &RuntimeState, scope: &Scope, message: &SpoeMessage) -> Pro
                     .collect::<Vec<_>>();
                 span.add_event(ev.name.clone(), attrs);
             }
-            if let Some(status) = &scope.status {
-                if scope_mod::condition_holds(&status.condition, message) {
-                    match status.code {
-                        StatusCode::Ok => span.set_status(Status::Ok),
-                        StatusCode::Error => span.set_status(Status::error("error")),
-                        StatusCode::Unset => {}
-                    }
+            if let Some(status) = &scope.status
+                && scope_mod::condition_holds(&status.condition, message)
+            {
+                match status.code {
+                    StatusCode::Ok => span.set_status(Status::Ok),
+                    StatusCode::Error => span.set_status(Status::error("error")),
+                    StatusCode::Unset => {}
                 }
             }
 
