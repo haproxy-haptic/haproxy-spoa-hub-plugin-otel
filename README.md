@@ -44,7 +44,7 @@ or OTLP/HTTP (Protobuf or JSON) to an OpenTelemetry-compatible backend.
   setup.
 - An OpenTelemetry-compatible backend (OTel Collector, Tempo, Jaeger
   2.x, Honeycomb, Datadog OTLP endpoint, etc.).
-- Rust toolchain ≥ 1.86 if building the plugin from source.
+- Rust toolchain ≥ 1.88 if building the plugin from source.
 
 ## Install
 

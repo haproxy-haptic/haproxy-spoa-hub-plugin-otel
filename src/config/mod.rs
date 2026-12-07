@@ -147,15 +147,15 @@ impl PluginConfig {
     fn validate_invariants(&self) -> Result<(), ConfigError> {
         for scope in &self.scopes {
             for s in &scope.spans {
-                if let Some(name) = &s.tracer_pipeline {
-                    if !self.tracer_pipelines.iter().any(|p| p.name == *name) {
-                        return Err(ConfigError::Invariant {
-                            message: format!(
-                                "scope `{}` span `{}` references unknown tracer pipeline `{}`",
-                                scope.name, s.name, name
-                            ),
-                        });
-                    }
+                if let Some(name) = &s.tracer_pipeline
+                    && !self.tracer_pipelines.iter().any(|p| p.name == *name)
+                {
+                    return Err(ConfigError::Invariant {
+                        message: format!(
+                            "scope `{}` span `{}` references unknown tracer pipeline `{}`",
+                            scope.name, s.name, name
+                        ),
+                    });
                 }
             }
         }

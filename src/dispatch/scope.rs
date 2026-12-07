@@ -132,19 +132,18 @@ fn emit_one_log(
     record.set_severity_number(map_severity(rule.severity));
     record.set_severity_text(severity_text(rule.severity));
 
-    if let Some(body_src) = &rule.body {
-        if let Some(value) = source_value(body_src, message) {
-            if let Some(av) = spoe_value_to_anyvalue(&value) {
-                record.set_body(av);
-            }
-        }
+    if let Some(body_src) = &rule.body
+        && let Some(value) = source_value(body_src, message)
+        && let Some(av) = spoe_value_to_anyvalue(&value)
+    {
+        record.set_body(av);
     }
 
     for a in &rule.attributes {
-        if let Some(kv) = attribute_kv(a, message) {
-            if let Some(av) = otel_value_to_anyvalue(&kv.value) {
-                record.add_attribute(kv.key, av);
-            }
+        if let Some(kv) = attribute_kv(a, message)
+            && let Some(av) = otel_value_to_anyvalue(&kv.value)
+        {
+            record.add_attribute(kv.key, av);
         }
     }
 

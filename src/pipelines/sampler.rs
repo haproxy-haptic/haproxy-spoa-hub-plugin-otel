@@ -61,10 +61,10 @@ impl ShouldSample for ForcingSampler {
         attributes: &[KeyValue],
         links: &[Link],
     ) -> SamplingResult {
-        if let Some(cx) = parent_context {
-            if let Some(force) = cx.get::<ForceSampling>() {
-                return force.0.clone();
-            }
+        if let Some(cx) = parent_context
+            && let Some(force) = cx.get::<ForceSampling>()
+        {
+            return force.0.clone();
         }
         self.inner
             .should_sample(parent_context, trace_id, name, span_kind, attributes, links)

@@ -2,7 +2,7 @@
 name = "otel-plugin"
 version = "0.5.1"
 edition = "2024"
-rust-version = "1.86"
+rust-version = "1.88"
 description = "OpenTelemetry plugin for haproxy-spoa-hub (traces, metrics, logs via OTLP)"
 license = "Apache-2.0"
 
