@@ -1,5 +1,14 @@
 # HAProxy SPOA Hub — OpenTelemetry plugin
 
+> **Archived.** This plugin is no longer maintained and is not part of the
+> [HAPTIC](https://github.com/haproxy-haptic/HAPTIC) bundle. HAPTIC traces
+> requests without it: HAProxy adopts or mints the W3C `traceparent` and
+> propagates it to backends, and the Vector sidecar exports one OTLP span per
+> access-log record. That path also covers responses HAProxy generates itself
+> (502/503/504, denies, redirects), which a SPOE-based exporter never sees.
+> For in-process OpenTelemetry in HAProxy, see
+> [haproxytech/haproxy-opentelemetry](https://github.com/haproxytech/haproxy-opentelemetry).
+
 A [haproxy-spoa-hub](https://github.com/haproxy-haptic/haproxy-spoa-hub)
 plugin that emits OpenTelemetry traces, metrics, and logs from HAProxy
 traffic over OTLP. Mirrors the directive vocabulary of HAProxy's built-in
